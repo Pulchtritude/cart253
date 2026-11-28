@@ -16,7 +16,6 @@ let lost = { // Will be a circle
     size: 100,
     color: "black",
     text: 'Miscarried Object',
-
 }
 
 let subject = { // Will be a square
@@ -25,7 +24,6 @@ let subject = { // Will be a square
     size: 100,
     color: "blue",
     text: 'Subject Body',
-
 }
 
 let desire = { // Will be a circle
@@ -34,7 +32,10 @@ let desire = { // Will be a circle
     size: 100,
     color: "white",
     text: 'Miscarried Objects Virtual',
-
+    velocity: {
+        x: 1,
+        y: 1,
+    }
 }
 
 let objects = [];
@@ -77,6 +78,8 @@ function createObject(x, y) {
 */
 function draw() {
     background(255);
+    runAway();
+    moveDesire();
     moveLost();
     checkMovement();
     drawSubject();
@@ -103,9 +106,33 @@ function checkMovement() {
     }
 }
 
+function moveDesire() {
+    desire.x += desire.velocity.x;
+    desire.y += desire.velocity.y;
+}
+
+
 function moveLost() {
     lost.x = lerp(lost.x, mouseX + random(-110, 110), 0.01);
     lost.y = lerp(lost.y, mouseY + random(-110, 110), 0.01);
+}
+
+function runAway() {
+    // If the subject is in range of the desire object, it runs away.
+    // The subject can never grasp the desire object
+    const d = dist(mouseX, mouseY, desire.x, desire.y);
+    if (d < desire.size) {
+        // Change the desire's velocity based on the position of the subject
+        // (subject position is always mouseX and mouseY)
+        // relative to the desire position
+        desire.velocity.x += (desire.x - mouseX) * 0.1;
+        desire.velocity.y += (desire.y - mouseY) * 0.1;
+    }
+
+    // So the constrain seems to work in order to prevent the desire object from leaving the canvas, 
+    // but I have to make it bounce now. hmmm....
+    desire.x = constrain(desire.x, 0, width);
+    desire.y = constrain(desire.y, 0, height);
 }
 
 function drawSubject() {
