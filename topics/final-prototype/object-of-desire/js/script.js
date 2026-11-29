@@ -12,7 +12,7 @@ let mother = { // Will be a circle
     y: 0, // will be relative to mouseY
     size: 100,
     color: "white",
-    text: 'Subject Body',
+    text: 'The Mother',
     velocity: {
         x: 2,
         y: 2,
@@ -43,6 +43,8 @@ let desire = { // Will be a circle
     }
 }
 
+let win = false;
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -56,13 +58,14 @@ function setup() {
 */
 function draw() {
     background(255);
+    displayUI();
     moveMother();
     moveDesire();
     moveTowards();
     drawSubject();
     drawMother();
+    drawOverlap();
     drawDesire();
-
 }
 
 function drawSubject() {
@@ -87,6 +90,7 @@ function drawMother() {
     fill(mother.color);
     ellipse(mother.x, mother.y, mother.size);
     textAlign(CENTER, CENTER);
+    fill(0);
     text(mother.text, mother.x, mother.y + 70);
     pop();
 }
@@ -107,7 +111,30 @@ function moveTowards() {
     if (d < desire.size) {
         // Change the circle object's velocity based on the mouse position 
         // Circle objects will accelerate towards the mouse
-        desire.velocity.x += (desire.x + mouseX) * 0.1;
-        desire.velocity.y += (desire.y + mouseY) * 0.1;
+        desire.velocity.x += (desire.x - mouseX) * 0.1;
+        desire.velocity.y += (desire.y - mouseY) * 0.1;
+    }
+}
+
+function displayUI() {
+    if (win) {
+        push();
+        textSize(48);
+        textStyle(BOLD);
+        textAlign(CENTER, CENTER);
+        text("You win!", width / 2, height / 3);
+        pop();
+    }
+}
+
+function win() {
+    win = true;
+}
+
+function drawOverlap() {
+    const subjectIsOverlapping = d < desire.size / 5;
+
+    if (subjectIsOverlapping) {
+        win();
     }
 }
