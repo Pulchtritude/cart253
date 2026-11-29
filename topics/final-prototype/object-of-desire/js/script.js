@@ -7,9 +7,9 @@
 
 "use strict";
 
-let motherCircle = { // Will be a circle
-    x: x, // will be relative to mouseX
-    y: y, // will be relative to mouseY
+let mother = { // Will be a circle
+    x: 0, // will be relative to mouseX
+    y: 0, // will be relative to mouseY
     size: 100,
     color: "white",
     text: 'Subject Body',
@@ -20,34 +20,29 @@ let motherCircle = { // Will be a circle
 }
 
 let subject = { // Will be a square
-    x: x, // will be mouseX
-    y: y, // will be mouseY
+    x: undefined, // will be mouseX
+    y: undefined, // will be mouseY
     size: 100,
     color: "#1e01f9",
     text: 'Subject Body',
-    position: y + 250,
-}
-
-let desireCircle = { // Will be a circle
-    x: x, // will be relative to mouseX
-    y: y, // will be mouseY
-    size: 100,
-    color: "red",
-    text: 'Object of Desire',
     velocity: {
         x: 2,
         y: 2,
     }
 }
 
-let father = { // Will be a triangle
-    x: x, // will be mouseX
-    y: y, // will be mouseY
+let desire = { // Will be a circle
+    x: 500, // will be relative to mouseX
+    y: 500, // will be mouseY
     size: 100,
-    color: "black",
-    text: 'Subject Body',
-    position: y + 250,
+    color: "red",
+    text: 'Object of Desire',
+    velocity: {
+        x: 1,
+        y: 1,
+    }
 }
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -61,8 +56,12 @@ function setup() {
 */
 function draw() {
     background(255);
+    moveMother();
+    moveDesire();
+    moveTowards();
     drawSubject();
-    drawCircle(motherCircle);
+    drawMother();
+    drawDesire();
 
 }
 
@@ -70,33 +69,45 @@ function drawSubject() {
     push();
     fill(subject.color);
     rect(mouseX, mouseY, subject.size);
-    text(subject.text, subject.x, subject.position);
+    text(subject.text, subject.x, subject.y + 70);
     pop();
 }
 
-function drawfather() {
+function drawDesire() {
     push();
-    fill(father.color);
-    rect(father.x, father.y, father.size);
-    text(father.text, father.x, father.position);
+    fill(desire.color);
+    ellipse(desire.x, desire.y, desire.size);
+    textAlign(CENTER, CENTER);
+    text(desire.text, desire.x, desire.y + 70);
     pop();
 }
 
-function drawCircle(circle) {
+function drawMother() {
     push();
-    fill(circle.color);
-    ellipse(circle.x, circle.y, circle.size);
-    text(circle.text, circle.x, circle.position);
+    fill(mother.color);
+    ellipse(mother.x, mother.y, mother.size);
+    textAlign(CENTER, CENTER);
+    text(mother.text, mother.x, mother.y + 70);
     pop();
 }
 
-function moveTowards(circle) {
+function moveMother() {
+    mother.x = lerp(mother.x, mouseX + random(-100, 100), 0.01);
+    mother.y = lerp(mother.y, mouseY + random(-100, 100), 0.01);
+}
+
+function moveDesire() {
+    desire.x += desire.velocity.x;
+    desire.y += desire.velocity.y;
+}
+
+function moveTowards() {
     // If the mouse is in range it affects the circle objects in the model
-    const d = dist(mouseX, mouseY, circle.x, circle.y);
-    if (d < circle.size) {
+    const d = dist(mouseX, mouseY, desire.x, desire.y);
+    if (d < desire.size) {
         // Change the circle object's velocity based on the mouse position 
         // Circle objects will accelerate towards the mouse
-        circle.velocity.x += (circle.x + mouseX) * 0.005;
-        circle.velocity.y += (circle.y + mouseY) * 0.005;
+        desire.velocity.x += (desire.x + mouseX) * 0.1;
+        desire.velocity.y += (desire.y + mouseY) * 0.1;
     }
 }
