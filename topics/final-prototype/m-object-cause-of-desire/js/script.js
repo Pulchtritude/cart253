@@ -6,6 +6,8 @@
  * and trailing just behind you is the lost object's actual.
  * If you chase for long enough you will leave objects in your wake;
  * these are attempts to actualize the lost object's virtual
+ * 
+ * Found this sketch in p5 that I used for the bounce: https://editor.p5js.org/Tiri/sketches/Sk2da7ua
  */
 
 "use strict";
@@ -118,6 +120,9 @@ function moveLost() {
 }
 
 function runAway() {
+    // desire.velocity.x *= 0.98;
+    // desire.velocity.y *= 0.98;
+
     // If the subject is in range of the desire object, it runs away.
     // The subject can never grasp the desire object
     const d = dist(mouseX, mouseY, desire.x, desire.y);
@@ -129,10 +134,15 @@ function runAway() {
         desire.velocity.y += (desire.y - mouseY) * 0.1;
     }
 
-    // So the constrain seems to work in order to prevent the desire object from leaving the canvas, 
-    // but I have to make it bounce now. hmmm....
-    desire.x = constrain(desire.x, 0, width);
-    desire.y = constrain(desire.y, 0, height);
+    // It be like bouncing and stuff
+    // When desire hits the edge of the canvas, flip its velocity on that axis
+    if (desire.x > windowWidth || desire.x < 0) {
+        desire.velocity.x *= -1;
+    }
+    if (desire.y > windowHeight || desire.y < 0) {
+        desire.velocity.y *= -1;
+    }
+
 }
 
 function drawSubject() {

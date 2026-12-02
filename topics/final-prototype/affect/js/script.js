@@ -66,6 +66,7 @@ function draw() {
     drawBody(impingingBody);
     drawBody(extraBody);
 }
+
 function drawBody(body) {
 
     const c = color(body.color);
@@ -97,7 +98,6 @@ function drawImpingement() {
     // If impinging body is overlapping with the subject body,
     // the extra body will "come into being" a random rate
     if (impingingBodyIsOverlapping) {
-
         extraBody.alpha += random(0, 5);
     }
 
