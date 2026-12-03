@@ -120,8 +120,8 @@ function moveLost() {
 }
 
 function runAway() {
-    // desire.velocity.x *= 0.98;
-    // desire.velocity.y *= 0.98;
+    // desire.velocity.x *= 0.99;
+    // desire.velocity.y *= 0.99;
 
     // If the subject is in range of the desire object, it runs away.
     // The subject can never grasp the desire object

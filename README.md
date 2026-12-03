@@ -100,6 +100,11 @@ This website serves as a working archive of all the prototypes I have created in
 - [Code](https://github.com/Pulchtritude/cart253/blob/main/topics/instructions/sam-altman-sim-prototype/js/script.js)
 > ![](./images/sam.png)
 
+### Melancholic Object Cause of Desire - Final Prototype
+- [View Online](https://pulchtritude.github.io/cart253/topics/final-prototype/m-object-cause-of-desire/index.html)
+- [Code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/m-object-cause-of-desire/js/script.js)
+
+
 ## Challenges
 
 ### Landscape
