@@ -7,170 +7,72 @@
 
 "use strict";
 
+let nodes = [];
 
-
-let objects = [];
-
-/**
- * Counts how long the mouse has been moving (Stopwatch frametimer)
- */
-let move = 0;
-
-/**
- * 3 Second Limit
- */
-let moveLimit = 180;
+let plane = {
+    x: 300,
+    y: 700,
+    w: 400,
+    h: 200,
+};
 
 /**
  * Creates canvas and disables cursor when program window is focused
 */
 function setup() {
-    createCanvas(windowWidth, windowHeight);
+    createCanvas(1000, 1000);
     noCursor();
-
-}
-
-function createObject(x, y) {
-    let object = {
-        x: x,
-        y: y,
-        size: 100,
-        color: random(0, 255),
-    };
-    return object;
 }
 
 /**
- * Draws the scene:
- * Movement logic;
- * subject shape;
- * and object shapes that are pushed into the array by the movement logic program
+ * 
 */
 function draw() {
     background(255);
-    runAway();
-    moveDesire();
-    moveLost();
-    checkMovement();
-    drawSubject();
-    drawDesire();
-    drawLost();
-    drawObjects();
-}
+    drawPlane();
 
-function checkMovement() {
-    // Is the mouse moving this frame?
-    let moving = dist(mouseX, mouseY, pmouseX, pmouseY) > 0;
-    // If mouse is moving this frame increase stopwatch frametimer by 1
-    if (moving) {
-        move += 1;
-    }
-
-    // If mouse is has moved for 3 second,
-    // draw "new object" at the location where mouseX and mouse Y were
-    // at the moment the moveLimit is reached
-    if (move >= moveLimit) {
-        let newObject = createObject(mouseX, mouseY);
-        objects.push(newObject);
-        move = 0;
+    for (let node of nodes) {
+        moveNode(node);
+        drawNode(node);
     }
 }
 
-function moveDesire() {
-    desire.x += desire.velocity.x;
-    desire.y += desire.velocity.y;
-}
-
-
-function moveLost() {
-    lost.x = lerp(lost.x, mouseX + random(-110, 110), 0.01);
-    lost.y = lerp(lost.y, mouseY + random(-110, 110), 0.01);
-}
-
-function runAway() {
-    // desire.velocity.x *= 0.98;
-    // desire.velocity.y *= 0.98;
-    // If the subject is in range of the desire object, it runs away.
-    // The subject can never grasp the desire object
-    const d = dist(mouseX, mouseY, desire.x, desire.y);
-    if (d < desire.size) {
-        // Change the desire's velocity based on the position of the subject
-        // (subject position is always mouseX and mouseY)
-        // relative to the desire position
-        desire.velocity.x += (desire.x - mouseX) * 0.1;
-        desire.velocity.y += (desire.y - mouseY) * 0.1;
-    }
-
-    // So the constrain seems to work in order to prevent the desire object from leaving the canvas, 
-    // but I have to make it bounce now. hmmm....
-    // desire.x = constrain(desire.x, 0, width);
-    // desire.y = constrain(desire.y, 0, height);
-
-    let r = desire.size / 2;
-
-    if (desire.x < r) {
-        desire.x = r;
-        desire.velocity.x *= -1;
-    }
-    if (desire.x > windowWidth - r) {
-        desire.x = windowWidth - r;
-        desire.velocity.x *= -1;
-    }
-    if (desire.y < r) {
-        desire.y = r;
-        desire.velocity.y *= -1;
-    }
-    if (desire.y > windowHeight - r) {
-        desire.y = windowHeight - r;
-        desire.velocity.y *= -1;
-    }
-
-}
-
-function drawSubject() {
+function drawPlane() {
     push();
-    fill(subject.color);
-    rect(mouseX, mouseY, subject.size);
-    text(subject.text, mouseX, mouseY + 120);
+    rect(plane.x, plane.y, plane.w, plane.h);
     pop();
 }
 
-function drawLost() {
+function drawNode(node) {
     push();
-    fill(lost.color);
-    ellipse(lost.x, lost.y, lost.size);
-    textAlign(CENTER, CENTER);
-    text(lost.text, lost.x, lost.y + 70);
+    fill(node.color);
+    ellipse(node.x, node.y, node.size);
     pop();
 }
 
-function drawDesire() {
-    push();
-    fill(desire.color);
-    ellipse(desire.x, desire.y, desire.size);
-    pop();
-
-    push();
-    fill(0);
-    textAlign(CENTER, CENTER);
-    text(desire.text, desire.x, desire.y + 70);
-    pop();
-
+function moveNode(node) {
+    node.y -= node.velocity;
+    // node.x += node.velocity;
 }
 
-function drawObjects() {
-
-    for (let i = 0; i < objects.length; i++) {
-        let object = objects[i];
-
-        push();
-        fill(object.color);
-        ellipseMode(CENTER);
-        ellipse(object.x, object.y, object.size)
-        textAlign(CENTER, CENTER)
-        text(object.text, object.x, object.y + 70);
-        pop();
+function createNode() {
+    let node = {
+        // Position and size 
+        // using the 20 modifier will ensure that all nodes that get drawn
+        // will be firmly within the bounds of the plane
+        x: random(plane.x + 20, plane.x + plane.w - 20),
+        y: random(plane.y + 20, plane.y + plane.h - 20),
+        size: 12,
+        // Variable movement
+        velocity: random(0.0000001, 0.1),
+        // Fill
+        color: color(random(255), random(255), random(255)),
     }
+    return node;
+}
+
+function mousePressed() {
+    nodes.push(createNode());
 }
 
 
