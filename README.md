@@ -16,27 +16,27 @@ This website serves as a working archive of all the prototypes I have created in
 ### Nostalgia
 - [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/nostalgia/index.html)
 - [View code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/nostalgia/js/script.js)
-> ![Nostos](./images/the-dark.png)
+> ![Nostos](./images/nostos.png)
 
 ### Object of Desire
-- [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/nostalgia/index.html)
-- [View code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/nostalgia/js/script.js)
-> ![Nostos](./images/the-dark.png)
+- [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/object-of-desire/index.html)
+- [View code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/object-of-desire/js/script.js)
+> ![Desire](./images/desire.png)
 
 ### Melancholic Object Cause of Desire
 - [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/m-object-cause-of-desire/index.html)
 - [View code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/m-object-cause-of-desire/js/script.js)
-> ![Nostos](./images/the-dark.png)
+> ![Melancholic](./images/melancholic.png)
 
 ### Rhizome
 - [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/rhizome/index.html)
 - [View code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/rhizome/js/script.js)
-> ![Nostos](./images/the-dark.png)
+> ![Rhizome](./images/rhizome.png)
 
 ### Affect
 - [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/affect/index.html)
 - [View code](https://github.com/Pulchtritude/cart253/blob/main/topics/final-prototype/affect/js/script.js)
-> ![Nostos](./images/the-dark.png)
+> ![Affect](./images/affect.png)
 
 ## Prototypes
 
