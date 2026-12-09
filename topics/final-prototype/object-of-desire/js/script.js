@@ -23,7 +23,7 @@ let subject = { // Will be a square
     x: undefined, // will be mouseX
     y: undefined, // will be mouseY
     size: 100,
-    color: "#1e01f9",
+    color: "blue",
     text: 'Subject Body',
     velocity: {
         x: 2,
@@ -49,7 +49,8 @@ let win = false;
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 function setup() {
-    createCanvas(1000, 1000);
+    createCanvas(windowWidth, windowHeight);
+    noCursor();
 }
 
 
@@ -58,21 +59,21 @@ function setup() {
 */
 function draw() {
     background(255);
-    displayUI();
     moveMother();
     moveDesire();
-    moveTowards();
+    winCheck();
     drawSubject();
     drawMother();
-    drawOverlap();
     drawDesire();
+    checkOverlap();
+    displayUI();
 }
 
 function drawSubject() {
     push();
     fill(subject.color);
     rect(mouseX, mouseY, subject.size);
-    text(subject.text, subject.x, subject.y + 70);
+    text(subject.text, mouseX, mouseY + 120);
     pop();
 }
 
@@ -105,17 +106,6 @@ function moveDesire() {
     desire.y += desire.velocity.y;
 }
 
-function moveTowards() {
-    // If the mouse is in range it affects the circle objects in the model
-    const d = dist(mouseX, mouseY, desire.x, desire.y);
-    if (d < desire.size) {
-        // Change the circle object's velocity based on the mouse position 
-        // Circle objects will accelerate towards the mouse
-        desire.velocity.x += (desire.x - mouseX) * 0.1;
-        desire.velocity.y += (desire.y - mouseY) * 0.1;
-    }
-}
-
 function displayUI() {
     if (win) {
         push();
@@ -127,14 +117,38 @@ function displayUI() {
     }
 }
 
-function win() {
+function winState() {
     win = true;
 }
 
-function drawOverlap() {
-    const subjectIsOverlapping = d < desire.size / 5;
+function checkOverlap() {
+
+    desire.velocity.x *= 0.99;
+    desire.velocity.y *= 0.99;
+
+    // If the mouse is in range it affects the circle objects in the model
+    const d = dist(mouseX, mouseY, desire.x, desire.y);
+    if (d < desire.size * 2) {
+        // Change the desire object's velocity based on the mouse position 
+        // desire object will run away from the mouse
+        desire.velocity.x += (desire.x - mouseX) * 0.1;
+        desire.velocity.y += (desire.y - mouseY) * 0.1;
+    }
+    // It be like bouncing and stuff, just the melancholic model :)
+    // When desire hits the edge of the canvas, flip its velocity on that axis
+    if (desire.x > windowWidth || desire.x < 0) {
+        desire.velocity.x *= -1;
+    }
+    if (desire.y > windowHeight || desire.y < 0) {
+        desire.velocity.y *= -1;
+    }
+}
+
+function winCheck() {
+    const d = dist(mouseX, mouseY, desire.x, desire.y);
+    const subjectIsOverlapping = d < desire.size;
 
     if (subjectIsOverlapping) {
-        win();
+        winState();
     }
 }
