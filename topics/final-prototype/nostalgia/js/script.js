@@ -43,7 +43,7 @@ let sunset = {
 */
 
 function preload() {
-    song = createAudio('assets/sounds/pman.mp3');
+    song = createAudio('assets/sounds/summer.mp3');
     sunny = loadImage('assets/images/sunset.png');
 }
 function setup() {
@@ -88,7 +88,7 @@ function drawSunset() {
     // the auditory spell will cease, and you will be
     // greeted by your own internal void.
     if (sunset.pull === 0) {
-        song.stop();
+        song.play();
     }
 }
 
@@ -104,7 +104,6 @@ function keyPressed(event) {
     // slip away
     if (event.key === "p") {
         sunset.pull = 255;
-        song.play();
     }
 }
 

@@ -7,6 +7,8 @@
 
 "use strict";
 
+let song;
+
 let nodes = [];
 
 let plane = {
@@ -14,8 +16,12 @@ let plane = {
     y: 700,
     w: 400,
     h: 200,
-    text: 'Make a Rhizome: Spam "a" and "b" to add different hacceities, affects, speeds, longitudes and latitudes to the immanent space',
+    text: 'Make a Rhizome: Spam "a" and "d" to add different hacceities, affects, speeds, longitudes and latitudes to the immanent space',
 };
+
+function preload() {
+    song = createAudio('assets/sounds/heaven.mp3');
+}
 
 /**
  * Creates canvas and disables cursor when program window is focused
@@ -79,7 +85,7 @@ function moveNode(node) {
 
 function createNode(direction) {
     // Velocity is a random value between the two chosen number below
-    let velocity = random(0.005, 0.05);
+    let velocity = random(0.001, 0.01);
     let node = {
         // Position and size 
         // using the 20 modifier will ensure that all nodes that get drawn
@@ -105,11 +111,13 @@ function keyPressed(event) {
     // This node is pushed into the nodes array and moves upward and to the left based on moveNode function
     if (event.key === "a") {
         nodes.push(createNode(-1));
+        song.play();
     }
     // If player presses "d", a node is drawn @ a random location within the constraints of the createNode function
     // This node is pushed into the nodes array and moves upward and to the right based on moveNode function
     else if (event.key === "d") {
         nodes.push(createNode(1));
+        song.play();
     }
 }
 

@@ -7,12 +7,14 @@
 
 "use strict";
 
+let definition;
+
 let mother = { // Will be a circle
     x: 0, // will be relative to mouseX
     y: 0, // will be relative to mouseY
     size: 100,
     color: "white",
-    text: 'The Mother',
+    text: 'The "Mother"',
     velocity: {
         x: 2,
         y: 2,
@@ -24,7 +26,7 @@ let subject = { // Will be a square
     y: undefined, // will be mouseY
     size: 100,
     color: "blue",
-    text: 'Subject Body',
+    text: 'Subject Body (The Child)',
     velocity: {
         x: 2,
         y: 2,
@@ -45,6 +47,9 @@ let desire = { // Will be a circle
 
 let win = false;
 
+function preload() {
+    definition = createAudio('assets/sounds/object.mp3');
+}
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -107,12 +112,15 @@ function moveDesire() {
 }
 
 function displayUI() {
+
+    let displayText = 'You "Win!"';
+
     if (win) {
         push();
         textSize(48);
         textStyle(BOLD);
         textAlign(CENTER, CENTER);
-        text("You win!", width / 2, height / 3);
+        text(displayText, width / 2, height / 3);
         pop();
     }
 }
@@ -150,5 +158,6 @@ function winCheck() {
 
     if (subjectIsOverlapping) {
         winState();
+        definition.play();
     }
 }
