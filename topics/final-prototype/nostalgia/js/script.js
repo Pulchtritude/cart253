@@ -6,6 +6,7 @@
  * Press "p" to pull it back, saving it from being lost to time, or let it go. 
  * Is it perhaps better to let it go...
  * 
+ * Song: Summer's Gone by Honeydip
  */
 
 "use strict";
@@ -39,13 +40,15 @@ let sunset = {
 }
 
 /**
- * Creates the canvas and loads audio file
+ * loads audio and image files
 */
-
 function preload() {
     song = createAudio('assets/sounds/summer.mp3');
     sunny = loadImage('assets/images/sunset.png');
 }
+/**
+ * Creates the canvas
+*/
 function setup() {
     createCanvas(1000, 1000);
 

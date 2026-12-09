@@ -34,7 +34,7 @@ let plane = {
 };
 
 /**
- * Creates canvas and disables cursor when program window is focused
+ * Loads audio file
 */
 function preload() {
     // Song is "Antennas to Heaven" by Godspeed You! Black Emperor
@@ -66,7 +66,7 @@ function draw() {
 }
 
 /**
- * Uses data from the plane variable for a plane function
+ * Uses data from the plane variable
 */
 function drawPlane() {
     push();
@@ -78,7 +78,7 @@ function drawPlane() {
 }
 
 /**
- * Uses data from the node variable (found in createNode function) for a drawNode function
+ * Uses data from the node variable (found in createNode function)
 */
 function drawNode(node) {
     push();

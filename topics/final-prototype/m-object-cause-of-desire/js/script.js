@@ -113,16 +113,12 @@ function moveDesire() {
     desire.y += desire.velocity.y;
 }
 
-
 function moveLost() {
     lost.x = lerp(lost.x, mouseX + random(-110, 110), 0.01);
     lost.y = lerp(lost.y, mouseY + random(-110, 110), 0.01);
 }
 
 function runAway() {
-    // desire.velocity.x *= 0.99;
-    // desire.velocity.y *= 0.99;
-
     // If the subject is in range of the desire object, it runs away.
     // The subject can never grasp the desire object
     const d = dist(mouseX, mouseY, desire.x, desire.y);
