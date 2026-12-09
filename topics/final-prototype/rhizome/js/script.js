@@ -14,6 +14,7 @@ let plane = {
     y: 700,
     w: 400,
     h: 200,
+    text: 'Make a Rhizome: Spam "a" and "b" to add different hacceities, affects, speeds, longitudes and latitudes to the immanent space',
 };
 
 /**
@@ -41,6 +42,9 @@ function draw() {
 function drawPlane() {
     push();
     rect(plane.x, plane.y, plane.w, plane.h);
+    fill("black");
+    textSize(17.5);
+    text(plane.text, plane.h - 200, plane.h + plane.y + 30);
     pop();
 }
 
