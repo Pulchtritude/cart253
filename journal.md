@@ -74,5 +74,34 @@ To emphasize one thing: as of this moment, I have no interest in producing one l
 
 The first consists of making a collection of prototypes that attempt to represent philosophical and theoretical ideas. A few of my prototypes successfully expressed these ideas; so, it may be a good route to make more and include them in a larger collection with the ones I’ve already made. Other potential concepts I could represent are: Model of Affect, Rhizome, Transcendence, Object Cause of Desire, Object of Desire, and Nostalgia.
 
-My second idea involves creating more imaginative auditory iterations of my FPS prototype. I could begin by fleshing that one out further, then move on to building more imaginative interactive models that represent different video game genres. What would playing an ARPG sound like? A MOBA? And so on and so forth... 
+My second idea involves creating more imaginative auditory iterations of my FPS prototype. I could begin by fleshing that one out further, then move on to building more imaginative interactive models that represent different video game genres. What would playing an ARPG sound like? A MOBA? And so on and so forth...
+
+## 12/10/26 - Final Journal Entry
+I am writing my final journal entry, and it feels almost surreal that this will be my last, now that I have reached the end of the course. Whenever I near the end of a semester, I always have this same surreal feeling, as though there is no way time could have passed without my noticing! In any case, I am writing to share some reflective notes on my Final Prototype Project. 
+
+Now that I have reached the end and get to experience the fruits of my creative labor by actually interacting with the various working prototypes, I feel proud of how far I have come since the beginning of the semester. Going back to some of my first prototypes, I can really see how much I've not only learned but internalized, especially in my current programming ability, which is reflected in my final prototype project. While I was never able to find a proper use case for JSON, I found that the complexity of the theoretical frameworks I wanted to explore was also reflected in the range of techniques from the course that I had to use. That said, undertaking this project did pose a good challenge, as even though I had sketched out most of these concepts beforehand and had a good idea of how to actualize them through formal logic, it put me in a position to use syntax and break up variables in ways I never had before. Though, were I drew the line, was at using more than one array in prototypes where arrays were neccessary. This is simply because I don't understand the concept well enough to work with multiple arrays nested within other arrays without it breaking my brain...
+
+As I explored in my presentation, my project is a collection of philosophical and theoretical models that attempt to explain theory through visuals and basic interaction. I kept the visuals simple so that people could experience each prototype without any prior knowledge of theory, and so that their emerging understanding could engage hermeneutically with the work: "What do you think is happening here, regardless of the label attached to it?" Through these animated models, I wanted to contend that a person's interpretation of the models can be used as a baseline for explaining the actual theory to someone. People tend to learn better through example; so, why not let people create their own examples before they are presented with an explanation. 
+
+That said, the obvious outlier in the collection is my prototype that atttempts to visualize "Nostalgia". The visual is quite complex; gone are simple shapes and jargon laden labels, but a personal artwork that is subject to manipulation using the tint function in order to illustrate the impermanence of time. And at the very moment in which the previous moment is thought to be lost, a song very aptly named "Summer's Gone" by the Japanese Shoegaze band Honeydip will begin to play in full. 
+
+Moreover, a couple of the other prototypes contain audio files. In the rhizome model, the very first keypress (which pushes various nodes into the empty plane object) begins playing "Antennas to Heaven" by the Montreal post-rock group Godspeed You! Black Emperor. The song emphasizes the constant upward motion of all the nodes in the rhizome, simulating the behavior of immanent space: things are always happening, and in totality it is not remotely what we would call "linear." The other project named Object of Desire includes a 15-second clip of Dr. Julian de Medeiros briefly explaining what the concept "means." It's a nice little form of instant gratification for reaching the relatively unchallenging "win state"; and I put that term in quotation marks intentionally, because do we as humans truly win, are we truly happy when we have what we desire? Lacan would argue no, through his object-cause of desire theory, but that is a thorough discussion for an alltogether different day.
+
+I think my favorite of the collection is the Rhizome, because I think it's the most aesthetically pleasing of the models. That isn't to say I have a shallow fixation on the model itself; rather, people will perhaps gravitate to how well it illustrates the messiness and non-uniformity of the natural haecciety of the Rhizome concept while also looking totally rad! I also set the velocity to vary between generally slow, random intervals because I wanted people to listen to the song I attached to it and, over time, watch the Rhizome expand. I banged my head against the wall for a while trying to figure out whether I was representing it properly, and then I decided to draw the background in setup instead of draw, and the result was simply magical. Once the nodes are above the ground floor of the plane and in the air, you can see them leave trails like roots on a tree. As they continue to move and shift, they create a beautiful mess of immanence. The iconography of the roots themselves was crucial because Deleuze's Rhizome is understood in reference to the roots beneath the blossoming tree.
+
+As I end this semester, I look forward to taking CART 263 next semester to continue sharpening these skills, so that I may have a larger pool of knowledge to draw from when making my own games in JS, a la RPG Maker.
+
+Thank you!
+
+
+
+
+
+
+
+
+
+
+
+
 
