@@ -11,9 +11,7 @@ This website serves as a working archive of all the prototypes I have created in
 ## Philsophical and Theorhetical Models - Final Project
 
 [Reflective Journal](./journal)
-
-### Final Prototype Presentation
-- [View Online](https://pulchtritude.github.io/cart253/topics/final-prototype/presentation.pdf)
+[Final Prototype Presentation](https://pulchtritude.github.io/cart253/topics/final-prototype/presentation.pdf)
 
 ### Nostalgia
 - [View online](https://pulchtritude.github.io/cart253/topics/final-prototype/nostalgia/index.html)
