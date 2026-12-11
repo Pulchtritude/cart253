@@ -99,9 +99,10 @@ function draw() {
     drawSubject();
     drawMother();
     drawDesire();
+    drawText();
     checkOverlap();
     displayUI();
-    drawText();
+
 }
 
 /**
@@ -237,7 +238,6 @@ function winCheck() {
     // and they are presented with a defintion of the concept
     if (subjectIsOverlapping) {
         // You "win", 
-        // and the defintion of the 
         winState();
         definition.play();
     }
