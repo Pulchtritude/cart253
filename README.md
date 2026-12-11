@@ -8,7 +8,7 @@ John Hanna
 
 This website serves as a working archive of all the prototypes I have created in this class. It also includes a link to a reflective journal, where I document my thoughts and feelings during or post the production of each prototype, as well as links to other platforms where I maintain an online presence. All that said, I sincerely hope this becomes a repository of ideas that I can return to for further creative development.
 
-## [Philsophical and Theorhetical Models - Final Project](https://pulchtritude.github.io/cart253/FINALPROJECT.md)
+## [Philsophical and Theorhetical Models - Final Project](FINALPROJECT.md)
 
 ## Prototypes
 
