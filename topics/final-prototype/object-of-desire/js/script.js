@@ -99,9 +99,9 @@ function draw() {
     drawSubject();
     drawMother();
     drawDesire();
-    drawText();
     checkOverlap();
     displayUI();
+    drawText();
 }
 
 /**
