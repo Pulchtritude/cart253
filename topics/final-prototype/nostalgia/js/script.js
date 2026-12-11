@@ -39,6 +39,11 @@ let sunset = {
     b: 255,
 }
 
+let instructions = {
+    text: 'Nostalgia: Press "p" to pull the past back into the present, the opertune moment that will innevitably slip away',
+};
+
+
 /**
  * loads audio and image files
 */
@@ -59,6 +64,7 @@ function setup() {
 */
 function draw() {
     drawSunset();
+    drawText();
 }
 
 /**
@@ -93,6 +99,18 @@ function drawSunset() {
     if (sunset.pull === 0) {
         song.play();
     }
+}
+
+/**
+ * Defines a function that groups the textbox information to be called in draw
+ * Instructions
+ */
+function drawText() {
+    push();
+    fill(255);
+    textSize(17.5);
+    text(instructions.text, 100, 930);
+    pop();
 }
 
 /**

@@ -72,6 +72,10 @@ function createObject(x, y) {
     return object;
 }
 
+let instructions = {
+    text: 'Melancholic Object Cause of Desire: Try to catch your MCOD (or the Miscarried Objects Virtual). Perhaps its a video game that never saw the light of day. But wait... you leave "things" in your wake?!',
+};
+
 /**
  * Draws the scene:
  * Movement logic;
@@ -88,6 +92,7 @@ function draw() {
     drawDesire();
     drawLost();
     drawObjects();
+    drawText();
 }
 
 function checkMovement() {
@@ -106,6 +111,17 @@ function checkMovement() {
         objects.push(newObject);
         move = 0;
     }
+}
+
+/**
+ * Defines a function that groups the textbox information to be called in draw
+ * Instructions
+ */
+function drawText() {
+    push();
+    textSize(17);
+    text(instructions.text, 25, 930);
+    pop();
 }
 
 function moveDesire() {

@@ -73,7 +73,7 @@ function drawPlane() {
     rect(plane.x, plane.y, plane.w, plane.h);
     fill("black");
     textSize(17.5);
-    text(plane.text, plane.h - 200, plane.h + plane.y + 30);
+    text(plane.text, 0, plane.h + plane.y + 30);
     pop();
 }
 

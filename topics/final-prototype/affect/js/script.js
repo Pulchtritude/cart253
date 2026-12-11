@@ -58,6 +58,10 @@ let minPosition = {
     x: 300,
 }
 
+let instructions = {
+    text: 'Affect: Press "d" repeatedly to impinge upon the body of the subject',
+};
+
 /**
  * Creates Canvas and sets alignments for text and shapes
 */
@@ -78,6 +82,7 @@ function draw() {
     drawBody(subjectBody);
     drawBody(impingingBody);
     drawBody(extraBody);
+    drawText();
 }
 
 /**
@@ -96,6 +101,17 @@ function drawBody(body) {
     fill(c);
     rect(body.x, body.y, body.size);
     text(body.text, body.x, body.y + 70);
+    pop();
+}
+
+/**
+ * Defines a function that groups the textbox information to be called in draw
+ * Instructions
+ */
+function drawText() {
+    push();
+    textSize(17.5);
+    text(instructions.text, 500, 930);
     pop();
 }
 

@@ -66,6 +66,11 @@ let desire = {
 */
 let win = false;
 
+
+let instructions = {
+    text: 'Object of Desire: Try to attain to your object of desire // return to the mother',
+};
+
 /**
  * loads all relevent audio files
 */
@@ -94,8 +99,20 @@ function draw() {
     drawSubject();
     drawMother();
     drawDesire();
+    drawText();
     checkOverlap();
     displayUI();
+}
+
+/**
+ * Defines a function that groups the textbox information to be called in draw
+ * Instructions
+ */
+function drawText() {
+    push();
+    textSize(17.5);
+    text(instructions.text, 500, 930);
+    pop();
 }
 
 /**
